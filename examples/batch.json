@@ -1,0 +1,58 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "threshold": 40,
+      "events": [
+        {
+          "service": "api",
+          "level": "INFO",
+          "message": "ok"
+        },
+        {
+          "service": "api",
+          "level": "ERROR",
+          "message": "db timeout"
+        },
+        {
+          "service": "api",
+          "level": "ERROR",
+          "message": "db timeout"
+        },
+        {
+          "service": "web",
+          "level": "INFO",
+          "message": "page"
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "threshold": 40,
+      "events": [
+        {
+          "service": "api",
+          "level": "INFO",
+          "message": "ok"
+        },
+        {
+          "service": "api",
+          "level": "ERROR",
+          "message": "db timeout"
+        },
+        {
+          "service": "api",
+          "level": "ERROR",
+          "message": "db timeout"
+        },
+        {
+          "service": "web",
+          "level": "INFO",
+          "message": "page"
+        }
+      ]
+    }
+  }
+]
