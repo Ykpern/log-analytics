@@ -1,0 +1,4 @@
+{"level":"INFO","service":"api","message":"started"}
+{"level":"ERROR","service":"db","message":"timeout"}
+{"level":"WARN","service":"api","message":"slow request"}
+{"level":"ERROR","service":"db","message":"timeout"}
