@@ -8,20 +8,26 @@ Operational logs become useful when repeated messages can be grouped by service 
 
 The aggregator counts service and log-level values and ranks repeated errors. The error-fingerprint module normalizes numbers and identifier-like tokens before grouping error messages, retaining counts per service and calculating each group's share of error events.
 
+### Normalized error fingerprints
+
+The fingerprint report examines error and critical records, normalizes variable tokens and groups counts by normalized message and service.
+
 ```mermaid
 flowchart TD
-    A["Structured sample log events"]
-    B["Aggregate services and levels"]
-    C["Normalize error fingerprints"]
-    D["Error concentration report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    START["Initialize error fingerprint counters"] --> A
+    A["Structured log record"] --> B{"Error or critical severity?"}
+    B -->|No| C["Skip error fingerprinting"]
+    B -->|Yes| D["Lowercase message"]
+    D --> E["Replace identifier-like and numeric tokens"]
+    E --> F["Normalize whitespace"]
+    F --> G["Increment fingerprint and service counter"]
+    G --> H{"More log records?"}
+    C --> H
+    H -->|Yes| A
+    H -->|No| I["Compute occurrence share for each group"]
+    I --> J["Rank groups by count and fingerprint"]
+    J --> K["Error concentration summary"]
 ```
-
-The two branches use the same input. `error_fingerprints.py` contributes its own findings to the report assembled by `log_report.py`, so the results can be inspected side by side.
 
 ## Getting started
 
