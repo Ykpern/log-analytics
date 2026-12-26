@@ -1,0 +1,25 @@
+{
+  "threshold": 40,
+  "events": [
+    {
+      "service": "api",
+      "level": "INFO",
+      "message": "ok"
+    },
+    {
+      "service": "api",
+      "level": "ERROR",
+      "message": "db timeout"
+    },
+    {
+      "service": "api",
+      "level": "ERROR",
+      "message": "db timeout"
+    },
+    {
+      "service": "web",
+      "level": "INFO",
+      "message": "page"
+    }
+  ]
+}
